@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact and Pre-orders | North Star Bakery</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header>
+    <p class="brand">North Star Bakery</p>
+    <nav aria-label="Main navigation">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="contact.html" aria-current="page">Contact and Pre-orders</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main-content" class="contact-page">
+    <h1>Contact and Pre-orders</h1>
+    <section>
+      <h2>Visit our bakery</h2>
+      <p>Neighborhood shopping area (example location).</p>
+      <p>Sample hours: Monday to Saturday, 7 a.m. to 4 p.m.</p>
+    </section>
+    <section>
+      <h2>Send a request</h2>
+      <p>This sample form demonstrates HTML validation only.
+        No order or payment is processed.</p>
+      <form id="sample-form" action="contact.html" method="post">
+        <fieldset>
+          <legend>Your contact details</legend>
+          <p><label for="name">Name (required)</label><br>
+            <input type="text" id="name" name="name" required></p>
+          <p><label for="email">Email (required)</label><br>
+            <input type="email" id="email" name="email" required></p>
+        </fieldset>
+        <fieldset>
+          <legend>Request details</legend>
+          <p><label for="request">Request type (required)</label><br>
+            <select id="request" name="request" required>
+              <option value="">Choose a request type</option>
+              <option value="preorder">Pre-order</option>
+              <option value="question">General question</option>
+            </select></p>
+          <p><label for="pickup">Pickup date (for pre-orders)</label><br>
+            <input type="date" id="pickup" name="pickup"></p>
+          <p><label for="details">Item details or question (required)</label><br>
+            <textarea id="details" name="details" rows="4" required></textarea></p>
+          <p><label for="allergies">Allergy notes (optional)</label><br>
+            <textarea id="allergies" name="allergies" rows="3"></textarea></p>
+        </fieldset>
+        <button type="submit">Submit request</button>
+        <p id="form-status" role="status"></p>
+      </form>
+      <script>
+        document.getElementById("sample-form").addEventListener("submit", function(event) {
+          event.preventDefault();
+          document.getElementById("form-status").textContent = "Sample request validated. No information was sent.";
+        });
+      </script>
+    </section>
+  </main>
+  <footer>
+    <p>North Star Bakery | Fresh bread for our community.</p>
+    <p><a href="contact.html">Contact our bakery</a></p>
+  </footer>
+</body>
+</html>
