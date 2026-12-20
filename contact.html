@@ -56,12 +56,18 @@
         <button type="submit">Submit request</button>
         <p id="form-status" role="status"></p>
       </form>
-      <script>
-        document.getElementById("sample-form").addEventListener("submit", function(event) {
-          event.preventDefault();
-          document.getElementById("form-status").textContent = "Sample request validated. No information was sent.";
-        });
-      </script>
+      <script src="script.js"></script>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("sample-form").addEventListener("submit", function (event) {
+      const status = document.getElementById("form-status");
+      status.textContent = "";
+      if (event.defaultPrevented) return;
+      event.preventDefault();
+      status.textContent = "Sample request validated. No information was sent.";
+    });
+  });
+</script>
     </section>
   </main>
   <footer>
